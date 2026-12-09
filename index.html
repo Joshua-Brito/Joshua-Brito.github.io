@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joshua Brito — Portfólio | Web, Automação &amp; Dados</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230131CD'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='%23B9FC01'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Portfólio profissional de Joshua Brito (Joshua Miguel) — Desenvolvimento web Full-Stack, automações inteligentes, IA aplicada e soluções orientadas a dados."
+  />
+
+  <!-- Tipografia Editorial & Técnica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lenis 1.3.27 CSS + Estilos Oficiais -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Barra de progresso de rolagem -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Cortina de transição em pixels -->
+  <div class="pixel-curtain" id="pixelCurtain" aria-hidden="true"></div>
+
+  <!-- Cursor customizado (Desktop) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="custom-cursor__label" id="customCursorLabel"></span>
+  </div>
+
+  <!-- ======================================================================
+       NAVBAR — MARCA "JOSHUA BRITO" + 5 SEÇÕES + GITHUB & LINKEDIN
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#home" class="site-nav__link is-active" data-scroll-to="#home">Home</a>
+        <a href="#sobre" class="site-nav__link" data-scroll-to="#sobre">Sobre</a>
+        <a href="#skills" class="site-nav__link" data-scroll-to="#skills">Skills</a>
+        <a href="#projetos" class="site-nav__link" data-scroll-to="#projetos">Projetos</a>
+        <a href="#contato" class="site-nav__link" data-scroll-to="#contato">Contato</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile Fullscreen -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <div class="mobile-menu__meta">
+        <span class="badge badge--lime">NAVEGAÇÃO</span>
+        <span class="mono-text">WEB • AUTOMAÇÃO • DADOS</span>
+      </div>
+      <nav class="mobile-menu__nav" aria-label="Navegação mobile">
+        <a href="#home" class="mobile-menu__link" data-scroll-to="#home"><span>01</span> Home</a>
+        <a href="#sobre" class="mobile-menu__link" data-scroll-to="#sobre"><span>02</span> Sobre</a>
+        <a href="#skills" class="mobile-menu__link" data-scroll-to="#skills"><span>03</span> Skills</a>
+        <a href="#projetos" class="mobile-menu__link" data-scroll-to="#projetos"><span>04</span> Projetos</a>
+        <a href="#contato" class="mobile-menu__link" data-scroll-to="#contato"><span>05</span> Contato</a>
+      </nav>
+      <div class="mobile-menu__footer">
+        <a
+          href="https://github.com/Joshua-Brito"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--lime btn--sm"
+        >
+          <span>GitHub ↗</span>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/joshuamiguelbrito/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline-white btn--sm"
+        >
+          <span>LinkedIn ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <!-- ====================================================================
+         01. HOME (PIRÂMIDE INVERTIDA — IMPACTO EM MENOS DE 5 SEGUNDOS)
+         ==================================================================== -->
+    <section class="hero" id="home" data-section="home">
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="hero__floating-pixels" id="heroPixels" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__topbar">
+          <div class="hero__badges">
+            <span class="badge badge--lime">
+              <span class="status-dot" aria-hidden="true"></span>
+              FULL-STACK • AUTOMAÇÃO • DADOS
+            </span>
+          </div>
+
+          <div class="hero__telemetry mono-text">
+            <span id="liveClock">BRT --:--:--</span>
+            <span class="hero__sep">//</span>
+            <span id="mouseCoords">X:000 Y:000</span>
+          </div>
+        </div>
+
+        <div class="hero__layout">
+          <div class="hero__content">
+            <h1 class="hero__statement">
+              <span class="hero__greeting">Olá, eu sou <strong>Joshua Brito</strong>.</span>
+              Desenvolvo aplicações web, automações inteligentes e soluções orientadas a dados que
+              transformam processos manuais em operações eficientes.
+            </h1>
+
+            <div class="hero__cta-group">
+              <a
+                href="#projetos"
+                class="btn btn--lime btn--lg magnetic"
+                data-scroll-to="#projetos"
+                data-cursor="PROJETOS"
+              >
+                <span>Ver meus projetos</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#contato"
+                class="btn btn--outline-white btn--lg magnetic"
+                data-scroll-to="#contato"
+                data-cursor="CONTATO"
+              >
+                <span>Entrar em contato</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Canvas Interativo em fundo --ink (#060B1E) integrado à Home -->
+          <div class="hero-canvas-card">
+            <div class="hero-canvas-card__top mono-text">
+              <span class="hero-canvas-card__title">FLUXO INTERATIVO // DADOS &amp; AUTOMAÇÃO</span>
+              <span class="hero-canvas-card__fps" id="canvasFpsDisplay">60 FPS</span>
+            </div>
+
+            <div class="hero-canvas-card__stage" data-cursor="INTERAGIR">
+              <canvas
+                id="interactiveCanvas"
+                aria-label="Canvas interativo de fluxo de dados e automação"
+              ></canvas>
+              <div class="hero-canvas-card__hud mono-text" aria-hidden="true">
+                <span id="canvasModeDisplay">FLUXO MAGNÉTICO</span>
+                <span>ATIVOS: <strong id="canvasActiveDisplay">000</strong></span>
+              </div>
+            </div>
+
+            <div class="hero-canvas-card__controls">
+              <div class="canvas-modes" role="group" aria-label="Modos do canvas interativo">
+                <button
+                  type="button"
+                  class="canvas-mode-btn is-active"
+                  data-canvas-mode="magnetic"
+                >
+                  Fluxo
+                </button>
+                <button type="button" class="canvas-mode-btn" data-canvas-mode="wave">
+                  Sinais
+                </button>
+                <button type="button" class="canvas-mode-btn" data-canvas-mode="nodes">
+                  Rotas
+                </button>
+              </div>
+              <button
+                type="button"
+                class="btn btn--lime btn--xs"
+                id="canvasPulseBtn"
+                data-cursor="PULSO"
+              >
+                <span>Pulso</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__scroll-cue">
+          <a href="#sobre" class="scroll-cue" data-scroll-to="#sobre" data-cursor="SOBRE">
+            <span class="mono-text">CONHEÇA MINHA TRAJETÓRIA</span>
+            <span class="scroll-cue__icon" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de transição em pixels -->
+    <div class="pixel-divider" data-seed="1" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         02. SOBRE (STORYTELLING + FIT CULTURAL + CV / LINKEDIN / GITHUB)
+         ==================================================================== -->
+    <section class="section about" id="sobre" data-section="sobre">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <h2 class="badge badge--lime">01 // SOBRE MIM</h2>
+          </div>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__story">
+            <p class="about__lead js-fade-up">
+              Sou estudante de Análise e Desenvolvimento de Sistemas pelo programa
+              <strong>Embarque Digital (Porto Digital / FICR)</strong>, em Recife, e atuo na área de
+              TI e Operações na <strong>BRK Ambiental</strong>, lidando diariamente com análise de
+              dados, relatórios operacionais e ferramentas de melhoria de processos.
+            </p>
+
+            <p class="about__body js-fade-up">
+              O que mais me motiva na tecnologia é pegar um gargalo real — uma tarefa repetitiva, um
+              fluxo desorganizado ou falta de visibilidade nos dados — e construir uma solução
+              prática que economize tempo e reduza erros. Transito entre o desenvolvimento web
+              Full-Stack, automação de fluxos e IA aplicada.
+            </p>
+
+            <p class="about__body js-fade-up">
+              No dia a dia, gosto de construir sistemas passo a passo, validando cada entrega com
+              foco em clareza, organização de código e impacto mensurável.
+            </p>
+
+            <div class="about__actions js-fade-up">
+              <a
+                href="./CV-Joshua-Brito.pdf"
+                download="CV-Joshua-Brito.pdf"
+                class="btn btn--lime magnetic"
+                id="downloadCvBtn"
+                data-cursor="BAIXAR CV"
+              >
+                <span>Download do CV (PDF)</span>
+                <span class="btn__arrow" aria-hidden="true">↓</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/joshuamiguelbrito/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline-white magnetic"
+                data-cursor="LINKEDIN"
+              >
+                <span>LinkedIn</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://github.com/Joshua-Brito"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline-white magnetic"
+                data-cursor="GITHUB"
+              >
+                <span>GitHub</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="profile-card js-fade-up">
+            <div class="profile-card__header">
+              <span class="mono-text">PERFIL // TRAJETÓRIA</span>
+            </div>
+
+            <div class="profile-card__monogram" aria-hidden="true">
+              <div class="monogram-grid" id="monogramGrid"></div>
+            </div>
+
+            <ul class="profile-facts">
+              <li class="profile-facts__item">
+                <span class="profile-facts__num mono-text">01</span>
+                <div>
+                  <h3>Formação</h3>
+                  <p>Análise e Desenvolvimento de Sistemas — FICR</p>
+                </div>
+              </li>
+              <li class="profile-facts__item">
+                <span class="profile-facts__num mono-text">02</span>
+                <div>
+                  <h3>Atuação Atual</h3>
+                  <p>TI e Operações na BRK Ambiental — dados, relatórios operacionais e processos</p>
+                </div>
+              </li>
+              <li class="profile-facts__item">
+                <span class="profile-facts__num mono-text">03</span>
+                <div>
+                  <h3>Forma de Trabalhar</h3>
+                  <p>Entregas incrementais, código organizado, validação contínua e impacto mensurável</p>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de transição em pixels -->
+    <div class="pixel-divider" data-seed="2" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         03. SKILLS (TECH STACK CONTEXTUALIZADO EM 3 DOMÍNIOS)
+         ==================================================================== -->
+    <section class="section skills" id="skills" data-section="skills">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <span class="badge badge--lime">02 // SKILLS &amp; CONTEXTO DE USO</span>
+            <h2 class="section-title">Tech Stack Contextualizado</h2>
+          </div>
+          <p class="section-header__tag mono-text">3 DOMÍNIOS DE ATUAÇÃO</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Domínio 1: Desenvolvimento Web & Back-End -->
+          <article class="skill-domain-card js-fade-up">
+            <div class="skill-domain-card__top">
+              <span class="skill-domain-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <span class="badge badge--lime badge--xs">01 // WEB &amp; BACK-END</span>
+            </div>
+
+            <h3>Desenvolvimento Web &amp; Back-End</h3>
+            <p class="skill-domain-card__desc">
+              Construção de aplicações completas, interfaces responsivas, lógica de servidor e
+              modelagem relacional para sistemas confiáveis.
+            </p>
+
+            <ul class="skill-items">
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>Python</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>JavaScript</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>Node.js</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>HTML5 &amp; CSS3</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>SQL</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Domínio 2: IA Aplicada & Automação -->
+          <article class="skill-domain-card js-fade-up">
+            <div class="skill-domain-card__top">
+              <span class="skill-domain-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
+              </span>
+              <span class="badge badge--lime badge--xs">02 // IA &amp; AUTOMAÇÃO</span>
+            </div>
+
+            <h3>IA Aplicada &amp; Automação</h3>
+            <p class="skill-domain-card__desc">
+              Orquestração de integrações entre sistemas, eliminação de tarefas manuais repetitivas
+              e uso prático de inteligência artificial em fluxos reais.
+            </p>
+
+            <ul class="skill-items">
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>APIs REST</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>Webhooks</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>n8n</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>Integração com LLMs e Agentes</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Domínio 3: Dados & Operações -->
+          <article class="skill-domain-card js-fade-up">
+            <div class="skill-domain-card__top">
+              <span class="skill-domain-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+              <span class="badge badge--lime badge--xs">03 // DADOS &amp; OPERAÇÕES</span>
+            </div>
+
+            <h3>Dados &amp; Operações</h3>
+            <p class="skill-domain-card__desc">
+              Estruturação de bases operacionais, relatórios de apoio à decisão, soluções de
+              melhoria de processos e versionamento disciplinado.
+            </p>
+
+            <ul class="skill-items">
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>Excel</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>Power Platform (Power Apps &amp; Power Automate)</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__bullet" aria-hidden="true"></span>
+                <span>Git &amp; GitHub</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de transição em pixels -->
+    <div class="pixel-divider" data-seed="3" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         04. PROJETOS (MINI CASES DE NEGÓCIO — ROTEIRO FIAP EM 5 PASSOS)
+         ==================================================================== -->
+    <section class="section projects" id="projetos" data-section="projetos">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div class="section-header__left">
+            <span class="badge badge--lime">03 // MINI CASES DE NEGÓCIO</span>
+            <h2 class="section-title">Projetos Selecionados</h2>
+            <p class="section-subtitle">
+              Cada projeto está documentado em 5 passos: Problema, Abordagem &amp; Arquitetura,
+              Resultado &amp; Impacto, Evidências e Aprendizados.
+            </p>
+          </div>
+
+          <div class="projects__controls">
+            <div
+              class="filter-bar"
+              id="projectFilters"
+              role="tablist"
+              aria-label="Filtrar projetos por tema"
+            >
+              <!-- Gerado dinamicamente por main.js -->
+            </div>
+            <p class="projects__count mono-text" id="projectCount">03 CASES</p>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid" aria-live="polite">
+          <!-- Cards renderizados dinamicamente por main.js a partir de projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de transição em pixels -->
+    <div class="pixel-divider" data-seed="4" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         05. CONTATO (FORMULÁRIO FUNCIONAL + FOOTER COMPLETO)
+         ==================================================================== -->
+    <section class="section contact" id="contato" data-section="contato">
+      <div class="container">
+        <div class="contact__grid">
+          <div class="contact__intro">
+            <span class="badge badge--lime">04 // CONTATO</span>
+            <h2 class="contact__title">
+              Vamos transformar gargalos em soluções práticas?
+            </h2>
+            <p class="contact__lead">
+              Aberto a oportunidades em desenvolvimento Full-Stack, automação de processos, IA
+              aplicada e projetos orientados a dados. Envie uma mensagem pelo formulário ou conecte-se
+              pelos canais abaixo.
+            </p>
+
+            <div class="contact__channels">
+              <a
+                href="https://github.com/Joshua-Brito"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--lime magnetic"
+                data-cursor="GITHUB"
+              >
+                <span>GitHub</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/joshuamiguelbrito/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline-white magnetic"
+                data-cursor="LINKEDIN"
+              >
+                <span>LinkedIn</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="contact-form__head">
+              <span class="mono-text">FORMULÁRIO DE CONTATO</span>
+              <span class="badge badge--lime badge--xs">RESPOSTA RÁPIDA</span>
+            </div>
+
+            <div class="form-field">
+              <label for="senderName" class="mono-text">Nome</label>
+              <input
+                type="text"
+                id="senderName"
+                name="name"
+                placeholder="Seu nome completo"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="senderEmail" class="mono-text">E-mail</label>
+              <input
+                type="email"
+                id="senderEmail"
+                name="email"
+                placeholder="voce@empresa.com"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="senderMessage" class="mono-text">Mensagem</label>
+              <textarea
+                id="senderMessage"
+                name="message"
+                rows="5"
+                placeholder="Conte sobre o projeto, oportunidade ou desafio que você gostaria de resolver..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--lime btn--full magnetic" data-cursor="ENVIAR">
+              <span>Enviar mensagem</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+
+            <p class="form-feedback mono-text" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <footer class="site-footer">
+          <nav class="footer-nav" aria-label="Links do rodapé">
+            <a href="#home" data-scroll-to="#home">Home</a>
+            <a href="#sobre" data-scroll-to="#sobre">Sobre</a>
+            <a href="#skills" data-scroll-to="#skills">Skills</a>
+            <a href="#projetos" data-scroll-to="#projetos">Projetos</a>
+            <a href="#contato" data-scroll-to="#contato">Contato</a>
+          </nav>
+
+          <div class="site-footer__bar">
+            <button
+              type="button"
+              class="btn btn--lime btn--sm magnetic"
+              id="backToTopBtn"
+              data-cursor="TOPO"
+            >
+              <span>Voltar ao topo</span>
+              <span class="btn__arrow" aria-hidden="true">↑</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       MODAL DE MINI CASE DE NEGÓCIO (5 PASSOS DO ROTEIRO FIAP)
+       ====================================================================== -->
+  <div
+    class="project-modal"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="project-modal__backdrop" data-close-modal></div>
+
+    <div class="project-modal__dialog" data-lenis-prevent>
+      <div class="project-modal__topbar">
+        <div class="project-modal__meta">
+          <span class="badge badge--lime badge--xs" id="modalCategory">TEMA</span>
+          <span class="status-pill" id="modalStatus">STATUS</span>
+          <span class="mono-text" id="modalIndexYear">01 // 2026</span>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          id="modalCloseBtn"
+          aria-label="Fechar detalhes do projeto"
+          data-close-modal
+          data-cursor="FECHAR"
+        >
+          <span>Fechar</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <div class="project-modal__body">
+        <div class="project-modal__visual" id="modalVisual"></div>
+
+        <div class="project-modal__header">
+          <h2 class="project-modal__title" id="modalTitle">Título do Projeto</h2>
+          <p class="project-modal__subtitle" id="modalSubtitle">Subtítulo do projeto</p>
+        </div>
+
+        <div class="project-modal__facts">
+          <div class="modal-fact">
+            <span class="mono-text">ATUAÇÃO</span>
+            <strong id="modalRole">—</strong>
+          </div>
+          <div class="modal-fact">
+            <span class="mono-text">CONTEXTO</span>
+            <strong id="modalContext">—</strong>
+          </div>
+          <div class="modal-fact">
+            <span class="mono-text">ANO</span>
+            <strong id="modalYear">—</strong>
+          </div>
+        </div>
+
+        <!-- Os 5 passos obrigatórios do roteiro FIAP -->
+        <div class="fiap-steps">
+          <section class="fiap-step">
+            <div class="fiap-step__head">
+              <span class="badge badge--lime badge--xs">PASSO 01</span>
+              <h3>Problema</h3>
+            </div>
+            <p id="modalProblema"></p>
+          </section>
+
+          <section class="fiap-step">
+            <div class="fiap-step__head">
+              <span class="badge badge--lime badge--xs">PASSO 02</span>
+              <h3>Abordagem &amp; Arquitetura</h3>
+            </div>
+            <p id="modalAbordagem"></p>
+            <div class="modal-stack__tags" id="modalStack"></div>
+          </section>
+
+          <section class="fiap-step">
+            <div class="fiap-step__head">
+              <span class="badge badge--lime badge--xs">PASSO 03</span>
+              <h3>Resultado &amp; Impacto</h3>
+            </div>
+            <p id="modalResultado"></p>
+          </section>
+
+          <section class="fiap-step">
+            <div class="fiap-step__head">
+              <span class="badge badge--lime badge--xs">PASSO 04</span>
+              <h3>Evidências</h3>
+            </div>
+            <div class="project-modal__metrics" id="modalMetrics"></div>
+            <p class="fiap-step__note" id="modalEvidenciasNote"></p>
+            <div class="project-modal__links" id="modalLinks">
+              <!-- Links verificáveis (GitHub, Demo, LinkedIn) gerados dinamicamente por main.js -->
+            </div>
+          </section>
+
+          <section class="fiap-step">
+            <div class="fiap-step__head">
+              <span class="badge badge--lime badge--xs">PASSO 05</span>
+              <h3>Aprendizados</h3>
+            </div>
+            <p id="modalAprendizados"></p>
+          </section>
+        </div>
+
+        <div class="project-modal__footer">
+          <div class="project-modal__nav">
+            <button type="button" class="btn btn--outline-white btn--sm" id="modalPrevBtn">
+              ← Case anterior
+            </button>
+            <button type="button" class="btn btn--outline-white btn--sm" id="modalNextBtn">
+              Próximo case →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dependências oficiais (GSAP 3.13.0 + ScrollTrigger + Lenis 1.3.27) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+
+  <!-- Dados de projetos e lógica principal -->
+  <script src="./projects.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
