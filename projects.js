@@ -82,7 +82,7 @@ window.PROJECTS_DATA = [
     status: "Concluído",
     year: "2026",
     role: "Automação & Integração de APIs",
-    context: "Pipeline Orientado a Eventos",
+    context: "Kick-off Porto Digital 2026.2",
     image: "./assets/oportuniza.jpg",
     visualPattern: "pixels",
     summary:
