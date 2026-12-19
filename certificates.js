@@ -3,8 +3,8 @@
  * JOSHUA BRITO — BANCO DE DADOS DE CERTIFICADOS (certificates.js)
  * ==========================================================================
  * Organizados em ordem cronológica decrescente (mais recentes primeiro).
- * Para adicionar os PDFs/imagens locais, basta colocá-los na pasta
- * `./assets/certificados/` com os nomes indicados em `fileUrl`.
+ * Os certificados ficam disponíveis na aba de certificações do perfil no
+ * LinkedIn: https://www.linkedin.com/in/joshuamiguelbrito/
  */
 
 window.CERTIFICATES_DATA = [
@@ -17,7 +17,6 @@ window.CERTIFICATES_DATA = [
     badgeLabel: "Participação",
     date: "11 a 14 de novembro de 2026",
     year: "2026",
-    workload: "1 hora",
     location: "Bairro do Recife, Recife - PE",
     description:
       "Participação na 8ª edição do Festival REC'n'Play no Bairro do Recife, conectando tecnologia, inovação e economia criativa.",
@@ -29,8 +28,7 @@ window.CERTIFICATES_DATA = [
       }
     ],
     validationUrl: "https://certificate.jalanlive.com",
-    validationLabel: "Validar certificado",
-    fileUrl: "./assets/certificados/recnplay-2026.pdf"
+    validationLabel: "Validar certificado"
   },
   {
     id: "deloitte-data-analytics",
@@ -41,7 +39,6 @@ window.CERTIFICATES_DATA = [
     badgeLabel: "Simulação Prática",
     date: "23 de outubro de 2026",
     year: "2026",
-    workload: "",
     location: "",
     description:
       "Conclusão da simulação prática profissional da Deloitte pela plataforma Forage, aplicada a cenários reais de análise de dados e tecnologia forense.",
@@ -57,8 +54,7 @@ window.CERTIFICATES_DATA = [
       }
     ],
     validationUrl: "",
-    validationLabel: "",
-    fileUrl: "./assets/certificados/deloitte-data-analytics.pdf"
+    validationLabel: ""
   },
   {
     id: "curso-em-video-ia-mod1",
@@ -69,7 +65,6 @@ window.CERTIFICATES_DATA = [
     badgeLabel: "Curso Online",
     date: "13 de outubro de 2026",
     year: "2026",
-    workload: "40 horas",
     location: "",
     description:
       "Curso online com avaliações e aproveitamento superior a 70% nos fundamentos de Inteligência Artificial.",
@@ -81,8 +76,7 @@ window.CERTIFICATES_DATA = [
       }
     ],
     validationUrl: "",
-    validationLabel: "",
-    fileUrl: "./assets/certificados/curso-em-video-ia-modulo-1.pdf"
+    validationLabel: ""
   },
   {
     id: "fiap-reboot-experience",
@@ -93,15 +87,13 @@ window.CERTIFICATES_DATA = [
     badgeLabel: "Evento Prático",
     date: "26 de setembro de 2026",
     year: "2026",
-    workload: "4 horas",
     location: "Recife - PE",
     description:
       "Desenvolvimento de profissionais em inteligência artificial através de skills práticas.",
     skills: [],
     codes: [],
     validationUrl: "",
-    validationLabel: "",
-    fileUrl: "./assets/certificados/fiap-reboot-experience.pdf"
+    validationLabel: ""
   },
   {
     id: "proa-autoconhecimento",
@@ -112,14 +104,12 @@ window.CERTIFICATES_DATA = [
     badgeLabel: "Conclusão",
     date: "2 de setembro de 2026",
     year: "2026",
-    workload: "25 horas",
     location: "",
     description:
       "Conclusão do primeiro desafio da Plataforma PROA com foco em autoconhecimento e desenvolvimento profissional.",
     skills: [],
     codes: [],
     validationUrl: "",
-    validationLabel: "",
-    fileUrl: "./assets/certificados/proa-autoconhecimento.pdf"
+    validationLabel: ""
   }
 ];

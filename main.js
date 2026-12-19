@@ -973,9 +973,6 @@
       const metaChips = [
         `<span class="cert-meta-chip">Data: ${cert.date}</span>`
       ];
-      if (cert.workload) {
-        metaChips.push(`<span class="cert-meta-chip">Carga horária: ${cert.workload}</span>`);
-      }
       if (cert.location) {
         metaChips.push(`<span class="cert-meta-chip">Local: ${cert.location}</span>`);
       }
@@ -1010,51 +1007,23 @@
               .join("")}</div>`
           : "";
 
-      const actionLinks = [];
-      if (cert.validationUrl) {
-        actionLinks.push(`
-          <a
-            href="${cert.validationUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--lime btn--sm"
-            data-cursor="VALIDAR"
-            aria-label="${cert.validationLabel || "Validar certificado"} de ${cert.title} (abre em nova aba)"
-          >
-            <span>${cert.validationLabel || "Validar certificado"}</span>
-            <span class="btn__arrow" aria-hidden="true">↗</span>
-          </a>
-        `);
-        if (cert.fileUrl) {
-          actionLinks.push(`
+      const actionsMarkup = cert.validationUrl
+        ? `
+          <div class="certificate-card__actions">
             <a
-              href="${cert.fileUrl}"
+              href="${cert.validationUrl}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn--outline-white btn--sm"
-              data-cursor="PDF"
-              aria-label="Ver PDF do certificado ${cert.title} (abre em nova aba)"
+              class="btn btn--lime btn--sm"
+              data-cursor="VALIDAR"
+              aria-label="${cert.validationLabel || "Validar certificado"} de ${cert.title} (abre em nova aba)"
             >
-              <span>Ver PDF</span>
+              <span>${cert.validationLabel || "Validar certificado"}</span>
               <span class="btn__arrow" aria-hidden="true">↗</span>
             </a>
-          `);
-        }
-      } else if (cert.fileUrl) {
-        actionLinks.push(`
-          <a
-            href="${cert.fileUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--lime btn--sm"
-            data-cursor="ABRIR"
-            aria-label="Ver certificado ${cert.title} (abre em nova aba)"
-          >
-            <span>Ver certificado</span>
-            <span class="btn__arrow" aria-hidden="true">↗</span>
-          </a>
-        `);
-      }
+          </div>
+        `
+        : "";
 
       card.innerHTML = `
         <div class="certificate-card__top">
@@ -1070,7 +1039,7 @@
         <p class="certificate-card__desc">${cert.description}</p>
         ${skillsMarkup}
         ${codesMarkup}
-        <div class="certificate-card__actions">${actionLinks.join("")}</div>
+        ${actionsMarkup}
       `;
 
       frag.appendChild(card);

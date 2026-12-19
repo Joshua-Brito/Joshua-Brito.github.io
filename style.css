@@ -1491,6 +1491,19 @@ button {
 /* ==========================================================================
    05. CERTIFICADOS (ORDEM CRONOLÓGICA DECRESCENTE — MOBILE FIRST)
    ========================================================================== */
+.certificates__header-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.certificates__hint {
+  color: var(--white-subtle);
+  font-size: 0.7rem;
+}
+
 .certificates__controls {
   display: flex;
   flex-direction: column;
