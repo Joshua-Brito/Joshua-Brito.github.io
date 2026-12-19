@@ -952,13 +952,7 @@
 
   function renderCertificatesGrid() {
     const grid = document.getElementById("certificatesGrid");
-    const countEl = document.getElementById("certificateCount");
     if (!grid) return;
-
-    if (countEl) {
-      const count = String(certificates.length).padStart(2, "0");
-      countEl.textContent = `${count} ${certificates.length === 1 ? "CERTIFICADO" : "CERTIFICADOS"}`;
-    }
 
     grid.innerHTML = "";
     if (!certificates.length) return;
@@ -1007,24 +1001,6 @@
               .join("")}</div>`
           : "";
 
-      const actionsMarkup = cert.validationUrl
-        ? `
-          <div class="certificate-card__actions">
-            <a
-              href="${cert.validationUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--lime btn--sm"
-              data-cursor="VALIDAR"
-              aria-label="${cert.validationLabel || "Validar certificado"} de ${cert.title} (abre em nova aba)"
-            >
-              <span>${cert.validationLabel || "Validar certificado"}</span>
-              <span class="btn__arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        `
-        : "";
-
       card.innerHTML = `
         <div class="certificate-card__top">
           <span class="certificate-card__index mono-text">${cert.index} // ${cert.year}</span>
@@ -1039,7 +1015,6 @@
         <p class="certificate-card__desc">${cert.description}</p>
         ${skillsMarkup}
         ${codesMarkup}
-        ${actionsMarkup}
       `;
 
       frag.appendChild(card);

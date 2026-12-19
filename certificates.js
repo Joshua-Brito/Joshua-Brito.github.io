@@ -26,9 +26,7 @@ window.CERTIFICATES_DATA = [
         label: "Código do certificado",
         value: "XKPH NM2Y ZQUB"
       }
-    ],
-    validationUrl: "https://certificate.jalanlive.com",
-    validationLabel: "Validar certificado"
+    ]
   },
   {
     id: "deloitte-data-analytics",
@@ -96,20 +94,18 @@ window.CERTIFICATES_DATA = [
     validationLabel: ""
   },
   {
-    id: "proa-autoconhecimento",
+    id: "plataforma-proa",
     index: "05",
-    title: "Autoconhecimento — Plataforma PROA",
+    title: "Plataforma PROA",
     institution: "Instituto PROA",
-    type: "Conclusão (primeiro desafio da Plataforma PROA)",
+    type: "Conclusão",
     badgeLabel: "Conclusão",
     date: "2 de setembro de 2026",
     year: "2026",
     location: "",
     description:
-      "Conclusão do primeiro desafio da Plataforma PROA com foco em autoconhecimento e desenvolvimento profissional.",
+      "Conclusão completa do curso da Plataforma PROA com foco em preparação e desenvolvimento profissional.",
     skills: [],
-    codes: [],
-    validationUrl: "",
-    validationLabel: ""
+    codes: []
   }
 ];
