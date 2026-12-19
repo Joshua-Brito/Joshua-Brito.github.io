@@ -18,6 +18,7 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const projects = Array.isArray(window.PROJECTS_DATA) ? window.PROJECTS_DATA : [];
+  const certificates = Array.isArray(window.CERTIFICATES_DATA) ? window.CERTIFICATES_DATA : [];
 
   let lenis = null;
   let activeCategory = "Todos";
@@ -918,6 +919,227 @@
   }
 
   /* ========================================================================
+     5B. RENDERIZAÇÃO DINÂMICA DE CERTIFICADOS (ORDEM CRONOLÓGICA)
+     ======================================================================== */
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+    }
+    return fallbackCopyText(text);
+  }
+
+  function fallbackCopyText(text) {
+    return new Promise((resolve, reject) => {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.top = "-9999px";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        const ok = document.execCommand("copy");
+        document.body.removeChild(temp);
+        if (ok) resolve();
+        else reject(new Error("copy failed"));
+      } catch (err) {
+        document.body.removeChild(temp);
+        reject(err);
+      }
+    });
+  }
+
+  function renderCertificatesGrid() {
+    const grid = document.getElementById("certificatesGrid");
+    const countEl = document.getElementById("certificateCount");
+    if (!grid) return;
+
+    if (countEl) {
+      const count = String(certificates.length).padStart(2, "0");
+      countEl.textContent = `${count} ${certificates.length === 1 ? "CERTIFICADO" : "CERTIFICADOS"}`;
+    }
+
+    grid.innerHTML = "";
+    if (!certificates.length) return;
+
+    const frag = document.createDocumentFragment();
+
+    certificates.forEach((cert) => {
+      const card = document.createElement("article");
+      card.className = "certificate-card";
+      card.setAttribute("aria-label", `Certificado: ${cert.title}`);
+
+      const metaChips = [
+        `<span class="cert-meta-chip">Data: ${cert.date}</span>`
+      ];
+      if (cert.workload) {
+        metaChips.push(`<span class="cert-meta-chip">Carga horária: ${cert.workload}</span>`);
+      }
+      if (cert.location) {
+        metaChips.push(`<span class="cert-meta-chip">Local: ${cert.location}</span>`);
+      }
+
+      const skillsMarkup =
+        Array.isArray(cert.skills) && cert.skills.length
+          ? `<div class="certificate-card__skills">${cert.skills
+              .map((s) => `<span class="tech-tag">${s}</span>`)
+              .join("")}</div>`
+          : "";
+
+      const codesMarkup =
+        Array.isArray(cert.codes) && cert.codes.length
+          ? `<div class="certificate-card__codes">${cert.codes
+              .map(
+                (c) => `
+                <div class="cert-code-box">
+                  <span class="cert-code-box__label">${c.label}</span>
+                  <div class="cert-code-box__row">
+                    <code class="cert-code-box__value">${c.value}</code>
+                    <button
+                      type="button"
+                      class="cert-copy-btn"
+                      data-copy-code="${c.value}"
+                      data-cursor="COPIAR"
+                      aria-label="Copiar ${c.label} de ${cert.title}"
+                    >Copiar</button>
+                  </div>
+                </div>
+              `
+              )
+              .join("")}</div>`
+          : "";
+
+      const actionLinks = [];
+      if (cert.validationUrl) {
+        actionLinks.push(`
+          <a
+            href="${cert.validationUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--lime btn--sm"
+            data-cursor="VALIDAR"
+            aria-label="${cert.validationLabel || "Validar certificado"} de ${cert.title} (abre em nova aba)"
+          >
+            <span>${cert.validationLabel || "Validar certificado"}</span>
+            <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        `);
+        if (cert.fileUrl) {
+          actionLinks.push(`
+            <a
+              href="${cert.fileUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline-white btn--sm"
+              data-cursor="PDF"
+              aria-label="Ver PDF do certificado ${cert.title} (abre em nova aba)"
+            >
+              <span>Ver PDF</span>
+              <span class="btn__arrow" aria-hidden="true">↗</span>
+            </a>
+          `);
+        }
+      } else if (cert.fileUrl) {
+        actionLinks.push(`
+          <a
+            href="${cert.fileUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--lime btn--sm"
+            data-cursor="ABRIR"
+            aria-label="Ver certificado ${cert.title} (abre em nova aba)"
+          >
+            <span>Ver certificado</span>
+            <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        `);
+      }
+
+      card.innerHTML = `
+        <div class="certificate-card__top">
+          <span class="certificate-card__index mono-text">${cert.index} // ${cert.year}</span>
+          <span class="badge badge--lime badge--xs">${cert.badgeLabel || cert.type}</span>
+        </div>
+        <div class="certificate-card__heading">
+          <h3 class="certificate-card__title">${cert.title}</h3>
+          <p class="certificate-card__institution">${cert.institution}</p>
+          <p class="certificate-card__type">${cert.type}</p>
+        </div>
+        <div class="certificate-card__meta">${metaChips.join("")}</div>
+        <p class="certificate-card__desc">${cert.description}</p>
+        ${skillsMarkup}
+        ${codesMarkup}
+        <div class="certificate-card__actions">${actionLinks.join("")}</div>
+      `;
+
+      frag.appendChild(card);
+    });
+
+    grid.appendChild(frag);
+
+    // Delegação do botão "Copiar" para cada código de validação
+    let liveRegion = document.getElementById("certCopyStatus");
+    if (!liveRegion) {
+      liveRegion = document.createElement("span");
+      liveRegion.id = "certCopyStatus";
+      liveRegion.className = "sr-only";
+      liveRegion.setAttribute("role", "status");
+      liveRegion.setAttribute("aria-live", "polite");
+      grid.parentElement.appendChild(liveRegion);
+    }
+
+    grid.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-copy-code]");
+      if (!btn) return;
+      const code = btn.getAttribute("data-copy-code");
+      if (!code) return;
+
+      try {
+        await copyTextToClipboard(code);
+        btn.classList.add("is-copied");
+        btn.textContent = "Copiado ✓";
+        liveRegion.textContent = `Código ${code} copiado para a área de transferência.`;
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.classList.remove("is-copied");
+          btn.textContent = "Copiar";
+        }, 2000);
+      } catch {
+        btn.textContent = "Erro";
+        liveRegion.textContent = "Não foi possível copiar o código automaticamente.";
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = "Copiar";
+        }, 2000);
+      }
+    });
+
+    if (typeof gsap !== "undefined" && !prefersReducedMotion && typeof ScrollTrigger !== "undefined") {
+      const cards = grid.querySelectorAll(".certificate-card");
+      ScrollTrigger.create({
+        trigger: grid,
+        start: "top 88%",
+        once: true,
+        onEnter: () => {
+          gsap.fromTo(
+            cards,
+            { opacity: 0, y: 30 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.08,
+              ease: "power3.out",
+              clearProps: "transform,opacity"
+            }
+          );
+        }
+      });
+    }
+  }
+
+  /* ========================================================================
      6. CANVAS INTERATIVO NA HERO (FUNDO --ink #060B1E)
      ======================================================================== */
   function initInteractiveCanvas() {
@@ -1277,6 +1499,7 @@
     renderProjectFilters();
     renderProjectsGrid(false);
     initProjectModal();
+    renderCertificatesGrid();
     initInteractiveCanvas();
     initScrollAnimations();
     initCustomCursorAndMagnetics();
